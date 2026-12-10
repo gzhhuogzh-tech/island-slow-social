@@ -1,134 +1,272 @@
-﻿> **项目唯一位置：`D:\island`**。不要复制到桌面或其他目录。
-> 鸿蒙的 hvigor 要求项目路径全 ASCII，桌面用户名含中文会导致构建报 00306003。
-> 桌面上的「Island 项目」只是快捷方式。
 # 岛屿 Island
 
-一个情绪生活慢社区。用户先在岛上安顿自己（今日海况、避风湾、拾贝），再去看别人的真实故事（篝火、漂流瓶），守岛人只在旁边递一句话。
+> 一个不催你的慢社交社区：先安顿自己，再看别人的故事。
+
+“岛屿”面向 18—30 岁、愿意表达但不想被评价的年轻人。它把社交做得慢一点：用户从海岸进入，在篝火读三幕故事或漂流瓶，用浪花、添柴、木匣三种克制的方式回应；再通过我的岛、拾贝、避风湾、灯塔来信、笔友慢信、守岛人，把情绪安顿下来。
 
 > 允许自己暂时靠岸，直到准备好重新出海。
 
 ---
 
-## 目录
+## 项目包含什么
 
+| 目录 | 说明 |
+|---|---|
+| `web/` | Web 用户端 + 管理员后台，React 19 + TypeScript + Vite 7 |
+| `backend/` | Spring Boot 3.5 + Java 17 + JPA，REST API |
+| `app-harmony/` | HarmonyOS NEXT ArkTS 客户端（DevEco Studio） |
+| `materials/database/` | 建表脚本、增量迁移、演示数据 |
+| `materials/scripts/` | 启动、清理、演示数据生成脚本 |
+| `materials/docs/` | 接口、模块、代码地图、设计决策 |
+
+当前规模：
+
+- 后端 **28 个 Controller、98 个接口、30 张表**
+- Web 端 **24 条路由、22 个页面**
+- 测试：**15 项 JUnit + 8 组 Playwright 验收脚本**
+- 演示内容：8 篇三幕故事 + 15 条漂流瓶 + 10 条引语
+
+## 主要功能
+
+**用户端**
+
+- 封面 / 游客进入 / 注册登录 / 找回身份
+- 海岸：今日海况、天气氛围、岛屿地图
+- 篝火：故事流、关注动态、标签、搜索、卡组阅读
+- 故事详情：三幕正文、金句、浪花 / 添柴 / 木匣、留言与回复、举报、异步分享卡
+- 写一段：三幕 / 漂流瓶、草稿、匿名、标签、提交审核
+- 我的岛：我的故事与审核状态、木匣、拾贝、资料、头像、相册、隐私
+- 慢生活：拾贝、避风湾、同频海湾、灯塔来信、笔友慢信、月度来信
+- 社交：找岛民、关注、私信、消息、回声
+- 守岛人：三种聊法、真人接线、风险内容热线
+
+**管理员后台**
+
+- 独立管理员登录与管理员 token
+- 守岛人接线台：待接入 / 进行中 / 已结束，真人回复
+- 内容审核：待审 / 通过 / 驳回 / 下架，留审核备注
+- 举报台账：待处理 / 已处理 / 已驳回，可下架内容
+
+**图片与隐私**
+
+- 头像公开；相册文件必须走接口鉴权
+- 资料 / 相册两级可见性：`0` 公开，`1` 仅自己
+- 隐藏相册时，前端隐藏入口，文件接口返回 404；故事和私信权限不受影响
+
+### 界面预览
+
+| 海岸 | 篝火 | 后台审核 |
+|---|---|---|
+| <img src="materials/docs/design/web/home-new-copy.jpg" width="360" alt="海岸"> | <img src="materials/docs/design/web/feed-new-copy.jpg" width="360" alt="篝火"> | <img src="materials/docs/design/web/admin-posts.jpg" width="360" alt="后台审核"> |
+
+> 截图来自演示环境；实际界面会随主题（昼夜）与内容状态变化。
+
+## 技术架构
+
+```mermaid
+flowchart LR
+  W[Web 用户端<br/>React 19 + Vite] --> API[Spring Boot API]
+  A[管理后台<br/>独立管理员 token] --> API
+  H[HarmonyOS 客户端<br/>ArkTS] --> API
+  API --> DB[(MySQL 8<br/>30 张表)]
+  API --> FS[(本地 uploads<br/>头像 / 相册 / 图片库)]
 ```
-D:\island\
-├─ backend\        后端：Java 17 + Spring Boot 3.5 + MySQL
-├─ app-harmony\    前端：HarmonyOS NEXT 原生应用（ArkTS）
-├─ web\            前端：Web 端（Vite + React + TS + Tailwind v4）
-└─ materials\      其他：参考图、设计稿、文档、数据库脚本、启动脚本
-```
 
-**materials 里有什么**
+- **Web**：React 19、TypeScript、Vite 7、react-router-dom 7、Tailwind 4、framer-motion
+- **后端**：Spring Boot 3.5、Java 17、Spring Data JPA、MySQL 8
+- **鉴权**：自研 HMAC-SHA256 签名 token（不是标准 JWT），有效期 7 天；用户和管理员两套 token，通过 payload 前缀 `a:` 隔离
+- **文件**：本地磁盘保存，数据库只保存文件名与元数据
 
-```
-materials\
-├─ image\       你提供的参考图（豆包 3 张 + 像素风参考 4 张）
-├─ design\      界面预览（scene-preview.html 可用浏览器打开）
-├─ docs\        接口文档、设计规范、决策记录、原始资料
-├─ database\    建表脚本 + 演示数据
-└─ scripts\     启动脚本
-```
+## 快速启动
 
----
+### 1. 环境
 
-## 跑起来
+- JDK 17
+- Maven 3.9+
+- MySQL 8.0+
+- Node.js 20+、npm
+- 可选：DevEco Studio（只运行鸿蒙端时需要）
 
-### 1. 数据库
+> 鸿蒙工程路径建议全 ASCII；包含中文的桌面/用户目录可能触发 hvigor 路径错误。
 
-```sql
-mysql -uroot -p < materials\database\island_v2_schema.sql
-mysql -uroot -p < materials\database\seed-demo.sql
-```
+### 2. 数据库
 
-### 2. 后端
-
-用 IDEA 打开 `backend\pom.xml`，右上角选 `IslandApplication` 直接运行。
-
-不想开 IDE 就双击 `materials\scripts\start-backend.bat`。
-
-数据库口令在 `backend\.env.local`（不进版本库）。跑起来后访问
-`http://127.0.0.1:8080/api/health`，看到 `"status":"UP"` 就通了。
-
-### 3. Web 端
-
-后端起来之后，另开一个终端：
+先执行基础建表：
 
 ```bash
-cd D:\island\web
-npm install        # 首次
-npm run dev        # http://localhost:5173
+mysql -uroot -p < materials/database/island_v2_schema.sql
 ```
 
-跨域由 Vite 代理解决（`web/vite.config.ts` 把 `/api` 转到 8080），**不用改后端**。
-`npm run shot` 用本机 Edge 无头截图做视觉验收，`npm run e2e` 自动点一遍互动/留言/守岛人对话。
-详细说明见 `web\README.md`，设计决策见 `materials\docs\decisions\ADR-0008-web-client.md` 起。
+再按版本顺序执行增量迁移：
 
-**用户媒体**：头像、相册（本地磁盘，数据库只存文件名）与「公开 / 仅自己」两档隐私；接口见 `materials\docs\api\API-v1.8-user-media.md`，设计见 ADR-0016。
+```bash
+# 建议按文件名顺序逐个执行
+mysql -uroot -p island_v2 < materials/database/migration-v2.2-notification.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.3-account-quote-comment.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.3b-quote-more.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.4-copy.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.5-image.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.6-drop-unused.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.7-letter.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.8-pen-pal.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.9-admin-social.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.10-comment-reply.sql
+mysql -uroot -p island_v2 < materials/database/migration-v2.11-user-media.sql
+```
 
+导入演示内容（可选）：
 
+```bash
+mysql -uroot -p island_v2 < materials/database/seed-demo.sql
+```
 
+### 3. 后端
 
-**模块详解**（接手/自己改代码先看这两份）：
-- 后端每个模块、表、接口、扩展步骤：`materials\docs\BACKEND-MODULES.md`
-- 前端路由、页面、组件、数据层、**音乐怎么加**：`materials\docs\WEB-STRUCTURE.md`
+在仓库根目录创建 `backend/.env.local`（该文件已被 `.gitignore` 忽略，不要提交）：
 
-**后台账号**：首次启动后端会自动建管理员（`island` / `island-admin-2026`，可用 `APP_ADMIN_PASSWORD` 覆盖），
-打开 `http://localhost:5173/admin/login`。上线前务必改密码。
+```dotenv
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=island_v2
+DB_USERNAME=root
+DB_PASSWORD=你的MySQL密码
 
-**数据库迁移**：本机已有库需要执行 `materials\database\migration-v2.9-admin-social.sql`；
-联调数据清理用 `materials\scripts\clean-test-data.sql`（可重复执行，仅限本机开发库）。
+# 生产环境必须设置；开发/测试环境不设置时会使用开发默认值
+APP_TOKEN_SECRET=换成一串足够长的随机字符串
 
-### 4. 鸿蒙 App
-DevEco Studio 打开 `app-harmony`（**必须开这个真实目录**，不要开桌面上的链接目录，工具链会解析失败）。
+# 首次启动创建管理员时使用
+APP_ADMIN_USERNAME=island
+APP_ADMIN_PASSWORD=请设置一个强密码
+APP_ADMIN_DISPLAY_NAME=岛主
+```
 
-在 `Project Structure → Signing Configs` 勾自动签名，选模拟机运行。
+启动：
 
-后端地址在 `app-harmony\entry\src\main\ets\common\Config.ets`，会依次尝试
-`10.0.2.2:8080`（模拟器）→ 本机局域网 IP（真机）→ `127.0.0.1:8080`。
-真机连不上时，用 `hdc rport tcp:8080 tcp:8080` 反向映射即可。
+```powershell
+powershell -ExecutionPolicy Bypass -File materials/scripts/run-backend.ps1
+```
 
----
+或：
 
-## 现在有什么
+```bash
+cd backend
+mvn spring-boot:run
+```
 
-**后端**：约 40 个接口——游客登岛、用户、标签、今日海况、拾贝、故事与漂流瓶、三种轻互动、避风湾活动、守岛人对话与熔断、举报、拉黑，以及 v1.1 的**通知、收藏、编辑/下架、搜索**。
+健康检查：
 
-演示内容：8 篇三幕故事 + 15 条漂流瓶 + 10 条引语（`materials/database/seed-demo.sql`，可用 `materials/scripts/build-demo-seed.py` 重新生成）。
+```text
+GET http://127.0.0.1:8080/api/health
+→ {"status":"UP","database":{"tableCount":30,...}}
+```
 
-**Web 端**（`web\`）：14 个路由的完整客户端。首屏是会呼吸的海面（海水 Canvas 随「今日海况」改变脾气，终端逐行问候）；封面是星野 + 人物线稿的引导页；篝火用滚动叠卡翻故事（详情三幕、互动、留言、举报、沉浸阅读）；另有写一段（三幕/漂流瓶、草稿、匿名、标签）、我的岛（故事状态/驳回原因、木匣、拾贝）、拾贝（胶囊 + 便签墙）、发现（搜索 + 标签）、避风湾（呼吸/五感/三段环境音）、同频海湾（光点共在）、灯塔来信（写给未来的信、倒计时、到期拆信）、笔友信箱（岛号递灯、一天一封慢信）、守岛人（三种聊法、熔断热线）、回声（未读角标）。游客可直接看与互动；留言/木匣/灯塔/笔友需要注册，就地弹登录并在成功后补发。导航收口为「海岸/篝火/拾贝/我的岛」，首页有岛屿地图摊开全部去处。19:00–06:00 自动星夜，可手切晨雾。封面用「游客模式」直接进站；右下角有岛上电台（黑胶唱机 + 频谱 + 跟随页面，默认开启、首次点击后出声；曲库 11 首，文件在 `web\public\music\`，映射在 `web\src\lib\tracks.ts`）。
+### 4. Web 端
 
-另有**管理员后台**（`/admin`，独立账号体系）：守岛人改为管理员真人接待，后台可看用户今日海况与最近拾贝，还有**内容审核**（待审内容通过/驳回/下架）与**举报台账**；
-以及个人中心（顶栏用户菜单 → 我的岛：换头像、编辑资料、隐私设置、相册、关注列表）、找岛民（按岛号/昵称搜索并关注或私聊）、私信、月度来信、分享卡（故事详情右上角「分享」）、留言回复、篝火「关注动态」。头像在岛上所有出现用户信息的地方都会显示；相册和资料区支持「公开 / 仅自己」两档隐私。
+```bash
+cd web
+npm ci
+npm run dev
+```
 
-**App**：11 个页面。首页是一张场景图加几个入口；篝火、故事详情、拾贝、避风湾、守岛人各自一张图、一种版式；**我的岛**（我的故事含草稿/待审/驳回原因、木匣收藏、拾贝）、**回声**（谁给你的故事添了柴）、**发现**（搜标题和正文，或顺着标签走）。右下角一颗悬浮光球做导航，点开绕成弧。页面转场按「从哪来」区分（上升 / 右滑 / 放大 / 下潜 / 下落 / 抽出）。避风湾有三段循环环境音可播。
+打开 `http://localhost:5173`。Vite 会把 `/api` 代理到 `http://127.0.0.1:8080`，不需要改后端跨域配置。
 
-**首屏**：左标题 / 中间人物线稿 / 右侧介绍；点任意位置进登录注册，游客入口在登录页。
+生产构建：
 
-**账号**：游客直接进；也可以注册登录（登录名 + 密码，PBKDF2 加盐存储，错 5 次锁 10 分钟）。登录后内容归属同一座岛。
+```bash
+cd web
+npm run build
+```
 
-**笔友信箱**：用岛号递灯结为笔友，一天一封慢信，次日 07:00 送达，无已读回执、只有一枚「微光」。
+### 5. 管理员后台
 
-**同频海湾**：不说话的共在——挂一颗光点，跟着同一节奏呼吸（4 秒吸 / 6 秒呼），离开即熄灭，不留历史、不显示名字。
+打开：
 
-**灯塔来信**：写一封给未来的自己（7 天 / 30 天 / 100 天 / 1 年），到期前只看倒计时，到点亮灯并进回声通知；后端每 60 秒扫描一次。
+```text
+http://localhost:5173/admin/login
+```
 
-**留言**：故事下面可以说一句（平铺、不盖楼、不点赞），存在库里，刷新还在，自己的可以删。敏感词会拦。
+首次启动后端时，如果 `admin_account` 为空，会根据 `APP_ADMIN_USERNAME` / `APP_ADMIN_PASSWORD` 创建管理员；已有管理员时不会覆盖。部署前务必修改默认密码。
 
-**语录**：51 条按场景分类存在数据库里（登岛 / 海岸 / 留白 / 避风湾 / 守岛人），前端随机取，不再写死。
+### 6. 鸿蒙 App（可选）
 
-**文案配置**：问候语、避风湾提示、举报原因、空态与错误提示共 25 条放在 `app_copy` 表，`GET /api/copy` 一次取回缓存；改文案不用发版。
+用 DevEco Studio 打开 `app-harmony/`，配置自动签名后运行模拟器。后端地址在：
 
-**情绪**：今日海况会改变整站的光——晴天的暖、雾里的灰、暗流的青、风暴的深；首页问候也跟着变。故事详情有沉浸阅读（收起头图与互动条，上下压暗），互动时有像素粒子散开。
+```text
+app-harmony/entry/src/main/ets/common/Config.ets
+```
 
-**设计**：深海军蓝和雾蓝打底，玻璃卡片，暖黄只给光。19:00–06:00 自动进星夜，也可以在首页「···」里手动切。
+模拟器使用 `10.0.2.2:8080`，真机可使用本机局域网 IP，或用 `hdc rport tcp:8080 tcp:8080` 做端口反向映射。
 
----
+## 测试与验收
 
-## 一些说明
+后端：
 
-- 场景图在 `app-harmony\entry\src\main\resources\rawfile\img\`，同名覆盖即可换图。
-- 没有管理后台。内容审核是机器审核：命中安全词进待审，其余直接发布。
-- 守岛人是规则式回复，接真实大模型只需要实现 `KeeperModelClient` 一个接口。
-- 关注、私聊、月度来信还没做，数据库表保留着。
+```bash
+cd backend
+mvn test
+```
 
+Web：
+
+```bash
+cd web
+npm run e2e          # 首期主链路
+npm run features     # 功能链路
+npm run admin        # 后台 / 守岛人 / 社交
+npm run ux           # 个人中心 / 找岛民 / 留言回复
+npm run moderation   # 关注动态 / 内容审核 / 举报
+npm run media        # 头像 / 相册 / 隐私
+npm run nav          # 站内转场
+npm run music        # 音乐开关（需本地音乐文件）
+npm run build        # 类型检查 + 构建
+```
+
+测试脚本会通过接口准备临时数据，执行后清理；不要在真实用户库上直接跑。
+
+## 接口约定
+
+- 统一响应：`{ "code": 0, "message": "ok", "data": ... }`
+- 常用错误码：`40001` 参数错误、`40101` 登录失效、`40301` 需要登录/无权限、`40401` 不存在、`40901` 冲突、`42901` 限流、`50000` 服务错误
+- 鉴权：`Authorization: Bearer <token>`；用户 token 与管理员 token 不能互相调用
+- 写操作尽量携带 `clientUuid`，保证重复提交幂等
+- 列表使用游标分页，不返回总页数
+
+## 目录说明
+
+```text
+backend/                 Spring Boot 后端
+  src/main/java/com/island/
+    common/              统一响应、鉴权、限流、工具
+    user/                用户、账号、资料、媒体
+    community/           故事、标签、留言、互动、举报
+    social/              关注、私信、笔友
+    keeper/              守岛人会话
+    self/                海况、拾贝、避风湾、灯塔、月度
+    admin/               管理员与后台
+web/                     React 用户端 + 管理后台
+  src/pages/             页面
+  src/components/        组件
+  src/lib/               请求、会话、工具
+  src/styles/            设计变量与页面样式
+  public/                静态资源（场景图；音乐文件不在仓库中）
+app-harmony/             HarmonyOS ArkTS 客户端
+materials/database/      建表、迁移、演示数据
+materials/scripts/       启动、清理、生成脚本
+materials/docs/          代码地图、模块说明、决策记录
+```
+
+## 说明与边界
+
+- **音乐文件未包含在仓库中**：`web/public/music/` 因版权原因不提交。页面可以正常运行，但音乐按钮可能没有声音。若本地需要，按 `web/src/lib/tracks.ts` 中的文件名把 mp3 放入该目录即可。
+- 文件存储使用本地磁盘，多实例部署前需要替换为对象存储。
+- 消息、回声与守岛人使用轮询，不含 WebSocket/SSE。
+- 演示数据只用于展示，不包含真实用户数据；清理脚本见 `materials/scripts/clean-test-data.sql`。
+- 鸿蒙端使用 DevEco Studio 构建，Web/后端不依赖鸿蒙环境。
+- 本项目用于毕业设计展示与学习，不构成对第三方素材、音乐、字体的商用授权。
+
+## 延伸阅读
+
+- 代码地图：`materials/docs/CODE-MAP.md`
+- Web 结构：`materials/docs/WEB-STRUCTURE.md`
+- 后端模块：`materials/docs/BACKEND-MODULES.md`
+- 关键设计决策：`materials/docs/decisions/`
