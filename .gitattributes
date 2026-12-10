@@ -1,0 +1,21 @@
+# 行尾统一：文本按 LF 存储，工作区检出后不自动改
+* text=auto eol=lf
+
+# 二进制资源，不做行尾转换/文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.mp3 binary
+*.hap binary
+*.abc binary
+*.jar binary
+*.zip binary
+
+# 生成物
+target/ -text
+build/ -text

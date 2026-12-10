@@ -1,0 +1,206 @@
+/* ==========================================================================
+   模块：页面 · 找岛民（People）
+   ========================================================================== */
+
+.people-page {
+  background: var(--bg-top);
+}
+.people-page .page-shell {
+  padding-bottom: 100px;
+}
+.people-search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 62px;
+  margin: 28px 0 24px;
+  padding: 0 20px;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--surface-quiet);
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+.people-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--surface);
+}
+.people-search__prompt {
+  color: var(--accent);
+  opacity: 0.8;
+}
+.people-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+}
+.people-search__input::placeholder {
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+.people-search__input:focus {
+  outline: none;
+}
+.people-search__clear {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.people-search__clear:hover {
+  color: var(--text-1);
+}
+.people-tips {
+  margin: 54px auto;
+  max-width: 34em;
+  text-align: center;
+  color: var(--text-3);
+}
+.people-tips .t-kai {
+  font-size: 1.25rem;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+.people-tips .mono {
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.9;
+}
+.people-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.people-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-quiet);
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+.people-row:hover {
+  border-color: var(--stroke);
+  transform: translateY(-1px);
+}
+.people-row__main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+}
+.people-row__avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 78%, transparent), var(--accent-warm));
+  color: #241d0f;
+  font-family: var(--font-kai);
+  font-size: 1.25rem;
+}
+.people-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.people-row__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-kai);
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+}
+.people-row__self {
+  font-size: 0.5rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+.people-row__meta {
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+.people-row__bio {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.people-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.people-row__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.people-row__action:hover {
+  color: var(--text-1);
+  border-color: var(--stroke-strong);
+}
+.people-row__action.is-following {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.people-row__action--primary {
+  color: #241d0f;
+  background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+  border-color: transparent;
+}
+
+@media (max-width: 720px) {
+  .people-search {
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 16px;
+  }
+  .people-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px;
+  }
+  .people-row__avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 1.0625rem;
+  }
+  .people-row__actions {
+    justify-content: flex-end;
+  }
+}

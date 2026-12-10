@@ -1,0 +1,14 @@
+﻿# 依赖与构建产物
+node_modules/
+dist/
+
+# 本地截图证据（视觉验收用，不进仓库）
+.shots/
+
+# 本地环境变量
+.env.local
+.env.*.local
+
+# 编辑器
+.vscode/
+.idea/

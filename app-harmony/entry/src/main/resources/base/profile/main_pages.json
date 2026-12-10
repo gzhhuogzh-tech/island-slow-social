@@ -1,0 +1,20 @@
+{
+  "src": [
+    "pages/Cover",
+    "pages/MoodPick",
+    "pages/Home",
+    "pages/StoryFeed",
+    "pages/StoryDetail",
+    "pages/Glimmer",
+    "pages/Cove",
+    "pages/Keeper",
+    "pages/StoryCompose",
+    "pages/MyIsland",
+    "pages/Notifications",
+    "pages/Discover",
+    "pages/Login",
+    "pages/Lighthouse",
+    "pages/Bay",
+    "pages/PenPal"
+  ]
+}

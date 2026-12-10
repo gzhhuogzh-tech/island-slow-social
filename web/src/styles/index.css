@@ -1,0 +1,34 @@
+﻿/* 模块：启动 · 样式入口（Web）
+   职责：按层引入：Tailwind → 字体 → token → 全站 → 各页 */
+
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+@import './app.css';
+@import './media.css';
+@import './welcome.css';
+@import './home.css';
+@import './feed.css';
+@import './deck.css';
+@import './compose.css';
+@import './glimmer.css';
+@import './discover.css';
+@import './cove.css';
+@import './bay.css';
+@import './lighthouse.css';
+@import './penpal.css';
+@import './music.css';
+@import './admin.css';
+@import './profile.css';
+@import './messages.css';
+@import './monthly.css';
+@import './people.css';
+@import './mine.css';
+@import './story.css';
+@import './keeper.css';
+@import './echo.css';
+
+
+
+
+

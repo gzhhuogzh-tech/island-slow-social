@@ -1,0 +1,245 @@
+/* ==========================================================================
+   模块：页面 · 写一段（Compose）
+   职责：信笺式表单：大标题、三幕、金句、标签、匿名；底部固定提交条
+   ========================================================================== */
+
+.compose-page {
+  background: var(--bg-top);
+}
+.compose-page .page-shell {
+  padding-bottom: 140px;
+}
+
+.compose-letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 4vh, 40px);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 48px);
+  border-radius: 28px;
+  border: 1px solid var(--stroke);
+  background:
+    radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 52%),
+    var(--surface-quiet);
+  box-shadow: var(--shadow-card);
+}
+.compose-letter::before {
+  content: '';
+  position: absolute;
+  left: clamp(26px, 4vw, 48px);
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--hairline) 12%, var(--hairline) 88%, transparent);
+  pointer-events: none;
+}
+.compose-status {
+  align-self: flex-end;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+}
+
+.compose-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compose-field__label {
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+}
+.compose-title-input {
+  width: 100%;
+  padding: 6px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--text-1);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  transition: border-color 0.22s ease;
+}
+.compose-title-input::placeholder {
+  color: var(--text-3);
+}
+.compose-title-input:focus {
+  outline: none;
+  border-bottom-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.compose-quote-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--stroke);
+  background: var(--surface-quiet);
+  color: var(--accent);
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+.compose-quote-input::placeholder {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+.compose-quote-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--surface);
+}
+
+.compose-acts {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3.4vh, 34px);
+}
+.compose-act {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compose-act__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.compose-act__no {
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  opacity: 0.8;
+}
+.compose-act__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+  color: var(--text-1);
+}
+.compose-act__head .field-count {
+  margin-left: auto;
+}
+.compose-textarea {
+  width: 100%;
+  min-height: 132px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: var(--surface-quiet);
+  color: color-mix(in srgb, var(--text-1) 92%, transparent);
+  font-size: 0.9688rem;
+  line-height: 2;
+  letter-spacing: 0.03em;
+  resize: vertical;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+.compose-textarea::placeholder {
+  color: var(--text-3);
+}
+.compose-textarea:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--surface);
+}
+.compose-textarea--bottle {
+  min-height: 240px;
+}
+.compose-field .field-count {
+  align-self: flex-end;
+}
+
+.compose-anonymous {
+  padding-top: 4px;
+}
+.compose-anonymous__text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--text-2);
+}
+.compose-anonymous__text em {
+  font-style: normal;
+  font-size: 0.6875rem;
+  color: var(--text-3);
+}
+
+.compose-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 820px;
+  margin: 22px auto 0;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+.compose-hint__login {
+  margin-left: 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.compose-hint__count {
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+}
+
+.compose-actions {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  border-radius: var(--radius-pill);
+  max-width: calc(100vw - 32px);
+}
+.compose-actions__hint {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .compose-page .page-shell {
+    padding-bottom: 150px;
+  }
+  .compose-letter {
+    border-radius: 22px;
+    padding: 22px 18px;
+  }
+  .compose-letter::before {
+    display: none;
+  }
+  .compose-actions {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    transform: none;
+    max-width: none;
+    justify-content: space-between;
+    padding: 10px;
+  }
+  .compose-actions__hint {
+    display: none;
+  }
+  .compose-hint {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,6 @@
+# 复制本文件为 application-local.yml 后填入你本机的数据库口令
+# 用法：IDEA 里跑 IslandApplication（已带 --spring.profiles.active=local）或命令行加 --spring.profiles.active=local
+spring:
+  datasource:
+    username: root
+    password: "你的MySQL密码"

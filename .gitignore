@@ -1,0 +1,54 @@
+# 本机环境（含数据库口令），不要提交
+.env.local
+backend/config/application-local.yml
+
+# Java / Maven
+backend/target/
+*.class
+
+# HarmonyOS / DevEco
+app-harmony/oh_modules/
+app-harmony/.hvigor/
+app-harmony/entry/build/
+app-harmony/build/
+app-harmony/local.properties
+app-harmony/.idea/
+*.hap
+*.hsp
+*.app
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统
+Thumbs.db
+.DS_Store
+
+# 运行日志
+*.log
+backend/.out.log
+backend/.err.log
+
+# 其他 agent 的本地记忆（仅本机参考，不进仓库）
+materials/docs/handoff/.workbuddy/
+# 其他 agent 的本地记忆
+.workbuddy/
+
+# 音乐源文件（转码后的可播版本在 web/public/music/）
+/音乐/
+/纯音乐*.mp3
+
+# 用户上传的本地媒体（头像/相册只存本机）
+/backend/uploads/user/
+
+# 文档生成脚本缓存
+/materials/docs/thesis/__pycache__/
+
+# 照片素材：保留 6 张合成图版源文件；大体积原始参考照片不进仓库
+/照片素材/*.JPG
+/照片素材/*.jpg
+
+# Python 缓存
+**/__pycache__/

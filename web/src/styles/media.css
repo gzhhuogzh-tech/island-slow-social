@@ -1,0 +1,423 @@
+/* ==========================================================================
+   模块：样式 · 头像 / 相册 / 隐私
+   职责：全站头像（有图显示图，没图显示首字）、我的岛头像上传、相册宫格/大图、隐私分段选择
+   ========================================================================== */
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  background:
+    radial-gradient(120% 120% at 28% 18%, rgba(255, 217, 138, 0.22), transparent 62%),
+    linear-gradient(158deg, #1e2c54 0%, #0b1226 100%);
+  color: var(--accent);
+  font-family: var(--font-kai);
+  line-height: 1;
+  user-select: none;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avatar__fallback {
+  font-size: 0.9em;
+  letter-spacing: 0.02em;
+}
+.avatar--xs {
+  font-size: 0.6875rem;
+}
+.avatar--sm {
+  font-size: 0.8125rem;
+}
+.avatar--md {
+  font-size: 1rem;
+}
+.avatar--lg {
+  font-size: 1.375rem;
+}
+.avatar--xl {
+  font-size: 2rem;
+}
+
+/* ------------------------------ 我的岛：头像 + 隐私 ------------------------------ */
+.mine-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.mine-identity__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mine-identity__name {
+  font-family: var(--font-kai);
+  font-size: 1.125rem;
+  color: var(--text-1);
+}
+.mine-identity__meta {
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.mine-avatar-wrap {
+  position: relative;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mine-avatar-wrap:focus-within {
+  outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 3px;
+}
+.mine-avatar-edit {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 7, 16, 0.55);
+  color: #f7f3e9;
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.mine-avatar-wrap:hover .mine-avatar-edit,
+.mine-avatar-wrap:focus-within .mine-avatar-edit {
+  opacity: 1;
+}
+.mine-avatar-input {
+  display: none;
+}
+.mine-avatar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.mine-avatar-actions button {
+  font-size: 0.625rem;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+.mine-avatar-actions button:hover {
+  color: var(--accent);
+}
+.mine-avatar-hint {
+  font-size: 0.5625rem;
+  color: var(--text-3);
+  letter-spacing: 0.06em;
+}
+
+.privacy-sheet__lead {
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--text-3);
+  margin-bottom: 6px;
+}
+.privacy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.privacy-row__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.privacy-row__label strong {
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-1);
+}
+.privacy-row__label span {
+  font-size: 0.625rem;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+.privacy-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-quiet);
+  flex-shrink: 0;
+}
+.privacy-seg button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  color: var(--text-3);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.privacy-seg button[data-active='true'] {
+  color: var(--text-1);
+  background: var(--surface);
+}
+.mine-privacy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ------------------------------ 相册 ------------------------------ */
+.album-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0 12px;
+}
+.album-head__title {
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+.album-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.album-upload {
+  position: relative;
+  overflow: hidden;
+}
+.album-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 10px;
+}
+.album-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--surface-quiet);
+  margin: 0;
+}
+.album-cell__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.album-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.album-cell:hover img {
+  transform: scale(1.03);
+}
+.album-cell__loading {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+}
+.album-cell__delete {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(4, 7, 16, 0.66);
+  border: 1px solid var(--hairline);
+  color: var(--text-2);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+}
+.album-cell__delete:hover {
+  color: var(--danger);
+  border-color: rgba(224, 122, 122, 0.4);
+}
+.album-empty {
+  padding: 26px 0;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+.album-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(2, 4, 10, 0.92);
+  backdrop-filter: blur(6px);
+}
+.album-lightbox img {
+  max-width: min(92vw, 1040px);
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 30px 120px rgba(0, 0, 0, 0.6);
+}
+.album-lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  color: var(--text-2);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
+.album-lightbox__close:hover {
+  color: var(--text-1);
+}
+
+/* 资料页：相册与隐藏提示 */
+.profile-album {
+  margin-top: 26px;
+}
+.profile-album__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.profile-album__head p {
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+.profile-hidden-note {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 24%, transparent);
+  background: rgba(255, 217, 138, 0.04);
+}
+.profile-hidden-note strong {
+  display: block;
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-1);
+}
+.profile-hidden-note span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  line-height: 1.8;
+  color: var(--text-3);
+}
+.profile-head__avatar {
+  margin-bottom: 12px;
+}
+.profile-album-private {
+  margin-top: 22px;
+  padding: 14px 0;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+/* 内容里的小头像（作者/留言） */
+.post-meta__author,
+.deck-card__author-row,
+.comment__alias-row,
+.echo-item__actor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.post-meta__author span,
+.deck-card__author,
+.comment__alias,
+.echo-item__actor span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.people-row__avatar,
+.mine-person__avatar {
+  display: none;
+}
+
+/* 私信 */
+.messages-item__avatar {
+  margin-right: 2px;
+}
+.messages-panel__peer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 后台 */
+.admin-avatar-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+  .privacy-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .mine-identity {
+    gap: 12px;
+  }
+}
+
+.messages-item__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.messages-item__top .messages-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mine-avatar-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+}
+.mine-avatar-button:disabled {
+  cursor: default;
+}

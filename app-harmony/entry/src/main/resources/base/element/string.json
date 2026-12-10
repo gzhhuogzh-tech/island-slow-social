@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "岛屿 Island 主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "情绪生活慢社区"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "岛屿 Island"
+    }
+  ]
+}

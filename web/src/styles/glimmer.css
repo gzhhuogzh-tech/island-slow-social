@@ -1,0 +1,194 @@
+/* ==========================================================================
+   模块：页面 · 拾贝（Glimmer）
+   职责：快捷胶囊 + 自由书写；按日期分组的便签墙
+   ========================================================================== */
+
+.glimmer-page {
+  background: var(--bg-top);
+}
+.glimmer-page .page-shell {
+  padding-bottom: 100px;
+}
+
+.glimmer-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 26px;
+  border-radius: 22px;
+}
+.glimmer-composer__capsules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.glimmer-capsule {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--stroke);
+  background: var(--surface-quiet);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.glimmer-capsule:hover {
+  color: var(--text-1);
+  border-color: var(--stroke-strong);
+}
+.glimmer-capsule[data-active='true'] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.glimmer-composer__text {
+  width: 100%;
+  min-height: 90px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: var(--surface-quiet);
+  color: var(--text-1);
+  font-family: var(--font-kai);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  resize: vertical;
+}
+.glimmer-composer__text::placeholder {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+.glimmer-composer__text:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--surface);
+}
+.glimmer-composer__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.glimmer-quick {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.glimmer-quick__label {
+  font-size: 0.5625rem;
+  letter-spacing: 0.22em;
+}
+
+.glimmer-group {
+  margin-top: 34px;
+}
+.glimmer-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 16px;
+}
+.glimmer-group__label {
+  font-size: 1.125rem;
+  color: var(--text-1);
+  letter-spacing: 0.06em;
+}
+.glimmer-group__count {
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+}
+
+.glimmer-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.glimmer-note {
+  padding: 18px 18px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--hairline);
+  background:
+    linear-gradient(152deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 58%),
+    var(--surface-quiet);
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease;
+}
+.glimmer-note:nth-child(3n + 1) {
+  transform: rotate(-0.35deg);
+}
+.glimmer-note:nth-child(3n + 2) {
+  transform: rotate(0.3deg);
+}
+.glimmer-note:hover {
+  transform: rotate(0) translateY(-2px);
+  border-color: var(--stroke);
+}
+.glimmer-note__capsule {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  opacity: 0.9;
+}
+.glimmer-note__text {
+  margin-top: 8px;
+  font-family: var(--font-kai);
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+  color: var(--text-1);
+  white-space: pre-wrap;
+}
+.glimmer-note__hint {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+.glimmer-note__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+.glimmer-note__del {
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+.glimmer-note:hover .glimmer-note__del {
+  opacity: 1;
+}
+.glimmer-note__del:hover {
+  color: var(--danger);
+}
+.glimmer-more {
+  margin-top: 34px;
+}
+.glimmer-end {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+  opacity: 0.7;
+}

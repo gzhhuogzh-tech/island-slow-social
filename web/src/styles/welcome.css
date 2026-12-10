@@ -1,0 +1,355 @@
+/* ==========================================================================
+   模块：页面 · 封面 / 引导页（Welcome）
+   职责：星野 + 人物线稿 + 大字标题 + 进入/登录 + 跑马灯；点任意处或回车进入
+   ========================================================================== */
+
+.welcome {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #04060e;
+  color: var(--text-1);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.welcome__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 64% 26%, #0d1836 0%, #060b1c 44%, #03050d 100%),
+    #03050d;
+}
+.welcome__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.welcome__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(80vw, 900px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 217, 138, 0.1), transparent 62%);
+  filter: blur(18px);
+  pointer-events: none;
+  animation: breathe 12s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   顶部
+   -------------------------------------------------------------------------- */
+.welcome__top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px var(--gutter);
+  cursor: default;
+}
+.welcome__top-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.welcome__est {
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  color: var(--text-3);
+}
+.welcome__skip {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--text-2);
+  transition: color 0.24s ease;
+}
+.welcome__skip:hover {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   三栏：标题 / 人物 / 介绍（poulo 式）
+   -------------------------------------------------------------------------- */
+.welcome__grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(18px, 3.5vw, 56px);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  min-height: 100svh;
+  padding: 100px var(--gutter) 110px;
+}
+.welcome__left {
+  min-width: 0;
+}
+.welcome__kicker {
+  margin-bottom: clamp(16px, 2.4vh, 26px);
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+}
+.welcome__title {
+  font-family: var(--font-kai);
+  font-size: clamp(3rem, 6.2vw, 5.75rem);
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  color: #f7f3e9;
+  text-shadow: 0 10px 60px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+.welcome__line {
+  display: block;
+}
+.welcome__line:last-child {
+  padding-left: 0.06em;
+}
+.welcome__en {
+  margin-top: clamp(14px, 2vh, 22px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.0625rem, 1.5vw, 1.5rem);
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--accent) 82%, #fff);
+}
+.welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(26px, 4vh, 40px);
+  cursor: default;
+}
+.welcome__enter {
+  padding: 1rem 1.75rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+}
+.welcome__login {
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+}
+.welcome__hint {
+  margin-top: clamp(26px, 4vh, 44px);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+.welcome__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 18px;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+.welcome__identity span {
+  color: var(--text-4, var(--text-3));
+  opacity: 0.72;
+}
+
+/* 人物 */
+.welcome__figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.welcome__halo {
+  position: absolute;
+  inset: 2% -6% 6%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 231, 180, 0.16), transparent 62%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+.welcome__portrait {
+  position: relative;
+  width: min(100%, 400px);
+  max-height: 60svh;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 90px rgba(0, 0, 0, 0.65));
+  animation: welcome-float 9s ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+.welcome__figure-note {
+  position: absolute;
+  right: 10%;
+  bottom: -44px;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  color: var(--accent);
+  opacity: 0.72;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 右栏介绍 */
+.welcome__right {
+  justify-self: end;
+  max-width: 340px;
+  min-width: 0;
+}
+.welcome__hi {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.welcome__line-1 {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+  margin-bottom: 12px;
+}
+.welcome__p {
+  font-size: 0.9375rem;
+  line-height: 2;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+}
+.welcome__meta {
+  margin-top: 22px;
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: var(--text-3);
+}
+
+/* --------------------------------------------------------------------------
+   底部跑马灯
+   -------------------------------------------------------------------------- */
+.welcome__marquee {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  overflow: hidden;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(3, 6, 14, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.welcome__marquee-track {
+  display: flex;
+  gap: 70px;
+  width: max-content;
+  white-space: nowrap;
+  animation: welcome-marquee 40s linear infinite;
+}
+.welcome__marquee-item {
+  font-size: 0.875rem;
+  letter-spacing: 0.16em;
+  color: var(--text-3);
+}
+.welcome__marquee-item i {
+  font-style: normal;
+  color: color-mix(in srgb, var(--accent) 75%, transparent);
+  margin-inline: 12px;
+}
+
+@keyframes welcome-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes welcome-float {
+  0%,
+  100% {
+    transform: translateY(-7px);
+  }
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .welcome__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      'left figure'
+      'right figure';
+    align-content: center;
+    row-gap: 30px;
+  }
+  .welcome__left {
+    grid-area: left;
+  }
+  .welcome__figure {
+    grid-area: figure;
+  }
+  .welcome__right {
+    grid-area: right;
+    justify-self: start;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  .welcome {
+    overflow-y: auto;
+  }
+  .welcome__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'left'
+      'figure'
+      'right';
+    min-height: 100svh;
+    padding: 92px 20px 96px;
+    align-content: start;
+    gap: 22px;
+  }
+  .welcome__title {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+  .welcome__portrait {
+    width: min(72vw, 300px);
+    max-height: 40svh;
+  }
+  .welcome__figure-note {
+    right: 2%;
+    bottom: -30px;
+    font-size: 1rem;
+  }
+  .welcome__right {
+    max-width: 100%;
+  }
+  .welcome__actions {
+    margin-top: 22px;
+  }
+  .welcome__hint {
+    margin-top: 22px;
+  }
+  .welcome__est {
+    display: none;
+  }
+  .welcome__top {
+    padding: 18px 20px;
+  }
+  .welcome__marquee-track {
+    animation-duration: 28s;
+  }
+  .welcome__marquee-item {
+    font-size: 0.75rem;
+  }
+}
+
+
+

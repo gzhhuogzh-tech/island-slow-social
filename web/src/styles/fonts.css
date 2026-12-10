@@ -1,0 +1,10 @@
+/* 模块：基础 · 字体（Web）
+   职责：像素字体只用于 ISLAND 字标与数字强调；正文用系统无衬线 + Inter/JetBrains Mono（fontsource） */
+
+@font-face {
+  font-family: 'FusionPixel';
+  src: url('/fonts/fusion-pixel-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}

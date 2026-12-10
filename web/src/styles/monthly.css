@@ -1,0 +1,192 @@
+/* ==========================================================================
+   模块：页面 · 月度来信（Monthly）
+   ========================================================================== */
+
+.monthly-page {
+  background: var(--bg-top);
+}
+.monthly-page .page-shell {
+  padding-bottom: 100px;
+}
+.monthly-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 104px 0 24px;
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+.monthly-head__title {
+  margin-top: 10px;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  color: var(--text-1);
+}
+.monthly-head__sub {
+  margin-top: 12px;
+  max-width: 40em;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--text-3);
+}
+.monthly-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: var(--surface-quiet);
+}
+.monthly-switch__btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.monthly-switch__btn:hover {
+  color: var(--accent);
+  border-color: var(--hairline);
+}
+.monthly-switch__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-2);
+  min-width: 64px;
+  text-align: center;
+}
+.monthly-letter {
+  position: relative;
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding: clamp(26px, 4vw, 46px);
+  border-radius: 26px;
+  border: 1px solid var(--stroke);
+  background:
+    radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%),
+    var(--surface-quiet);
+  box-shadow: var(--shadow-card);
+}
+.monthly-letter__seam {
+  position: absolute;
+  left: clamp(26px, 4vw, 46px);
+  top: 30px;
+  bottom: 30px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--hairline) 12%, var(--hairline) 88%, transparent);
+  pointer-events: none;
+}
+.monthly-letter__greeting {
+  font-size: 1.375rem;
+  letter-spacing: 0.08em;
+  color: var(--text-1);
+}
+.monthly-letter__p {
+  margin-top: 18px;
+  font-family: var(--font-kai);
+  font-size: 1.0625rem;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+}
+.monthly-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.monthly-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.monthly-stats .mono {
+  font-size: 1.5rem;
+  color: var(--text-1);
+}
+.monthly-stats__mood {
+  font-family: var(--font-kai);
+  font-size: 1.0625rem;
+  color: var(--accent);
+  padding: 4px 0;
+}
+.monthly-stats em {
+  font-style: normal;
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+.monthly-letter__quote {
+  position: relative;
+  margin-top: 28px;
+  padding: 0 0 0 22px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  font-family: var(--font-kai);
+  font-size: 1.125rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+}
+.monthly-letter__quote-mark {
+  position: absolute;
+  left: -4px;
+  top: -16px;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  color: var(--accent);
+  opacity: 0.5;
+}
+.monthly-letter__closing {
+  margin-top: 30px;
+  font-size: 1.0625rem;
+  letter-spacing: 0.06em;
+  color: var(--text-1);
+}
+.monthly-letter__signature {
+  margin-top: 22px;
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: var(--text-3);
+}
+.monthly-letter__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  transition: color 0.2s ease;
+}
+.monthly-letter__back:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .monthly-head {
+    padding-top: 88px;
+  }
+  .monthly-letter {
+    margin-top: 26px;
+    padding: 22px 18px;
+  }
+  .monthly-letter__seam {
+    display: none;
+  }
+  .monthly-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+}
